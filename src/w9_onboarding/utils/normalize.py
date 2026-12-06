@@ -68,6 +68,7 @@ def normalize_address(addr: Optional[str]) -> str:
     if not addr:
         return ""
     s = addr.lower().replace("#", " # ")
+    s = re.sub(r"\bp[\s.]*o[\s.]*box\b", "po box", s)
     s = re.sub(r"[^\w\s#]", " ", s)
     return " ".join(STREET_ABBREV.get(t, t) for t in s.split())
 
