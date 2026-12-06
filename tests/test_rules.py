@@ -10,6 +10,7 @@ from w9_onboarding.utils.security import mask_tin, tin_fingerprint
 from w9_onboarding.repositories.supplier_master import CsvSupplierMaster, TenantNotFound
 from tests.helpers import fc, make_w9
 from w9_onboarding.services.validator import validate
+from w9_onboarding.utils.normalize import normalize_name
 
 TODAY = date(2026, 10, 6)
 
@@ -75,6 +76,15 @@ def test_name_variants_are_equivalent(a, b):
 
 def test_shared_brand_token_is_not_a_match():
     assert name_similarity("Acme Industrial Supply Inc", "Acme Packaging Co") < 80
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("Smith & Co", "smith"),
+    ("Smith and Co.", "smith"),
+    ("Johnson & Johnson", "johnson and johnson"),
+])
+def test_normalize_name_trailing_legal_suffix(name, expected):
+    assert normalize_name(name) == expected
 
 
 def test_fingerprints_are_tenant_scoped():

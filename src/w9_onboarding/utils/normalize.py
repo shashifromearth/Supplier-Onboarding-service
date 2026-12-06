@@ -59,6 +59,8 @@ def normalize_name(name: Optional[str]) -> str:
     # drop trailing legal suffixes (repeatedly: 'acme holdings inc' -> 'acme')
     while tokens and tokens[-1] in LEGAL_SUFFIXES:
         tokens.pop()
+        if tokens and tokens[-1] == "and":
+            tokens.pop()
     if tokens and tokens[0] == "the":
         tokens = tokens[1:]
     return " ".join(tokens)
