@@ -10,6 +10,7 @@ from w9_onboarding.utils.security import mask_tin, tin_fingerprint
 from w9_onboarding.repositories.supplier_master import CsvSupplierMaster, TenantNotFound
 from tests.helpers import fc, make_w9
 from w9_onboarding.services.validator import validate
+from w9_onboarding.utils.normalize import normalize_address
 
 TODAY = date(2026, 10, 6)
 
@@ -90,6 +91,11 @@ def test_tenant_id_cannot_traverse_paths():
 def test_masking():
     assert mask_tin("364817265", "EIN") == "**-***7265"
     assert mask_tin("523814470", "SSN") == "***-**-4470"
+
+
+@pytest.mark.parametrize("address", ["P.O. Box 12", "P O Box 12", "PO Box 12"])
+def test_po_box_variants_normalize_equally(address):
+    assert normalize_address(address) == "po box 12"
 
 
 # ---------------------------------------------------------------- decisions
