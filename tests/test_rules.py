@@ -10,12 +10,26 @@ from w9_onboarding.utils.security import mask_tin, tin_fingerprint
 from w9_onboarding.repositories.supplier_master import CsvSupplierMaster, TenantNotFound
 from tests.helpers import fc, make_w9
 from w9_onboarding.services.validator import validate
+from w9_onboarding.utils.normalize import respace
 
 TODAY = date(2026, 10, 6)
 
 
 def codes(flags):
     return {f.code for f in flags}
+
+
+# ---------------------------------------------------------------- text normalization
+def test_respace_inserts_dropped_spaces():
+    assert respace("2450BayshorePkwy") == ("2450 Bayshore Pkwy", True)
+
+
+def test_respace_inserts_space_after_comma():
+    assert respace("Acme,Inc.") == ("Acme, Inc.", True)
+
+
+def test_respace_preserves_clean_text():
+    assert respace("2450 Bayshore Pkwy") == ("2450 Bayshore Pkwy", False)
 
 
 # ---------------------------------------------------------------- validation
