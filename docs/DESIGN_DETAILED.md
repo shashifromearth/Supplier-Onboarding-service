@@ -177,7 +177,7 @@ Why calibration matters: RapidOCR reports ~0.80 on text it reads correctly 99% o
 |---|---|---|
 | `FORM_TYPE_NOT_W9` | BLOCKING | Header says W-8BEN/BEN-E/ECI/... or unknown — stop, request correct form. |
 | `MISSING_LEGAL_NAME` | BLOCKING | Line 1 empty. |
-| `MISSING_TIN` / `INVALID_TIN_FORMAT` | BLOCKING | No TIN / not exactly 9 digits after OCR digit repair (O→0, l→1…). |
+| `MISSING_TIN` / `INVALID_TIN_FORMAT` | BLOCKING | No TIN / not exactly 9 digits after `fix_ocr_digits` repairs OCR-confused characters (O/o/D→0, l/I/|→1, S→5, B→8, Z→2, g→9) and returns `(fixed_text, changed)`. |
 | `INVALID_EIN_PREFIX` | BLOCKING | First two digits not in IRS-issued prefixes (e.g. 00, 07–09, 17–19, 28–29, 49, 69–70, 78–79, 89, 96–97 invalid). |
 | `INVALID_SSN` | BLOCKING | Area 000/666/9xx, group 00, serial 0000. |
 | `TIN_TYPE_CLASSIFICATION_MISMATCH` | WARNING | SSN with C/S-corp, partnership or multi-member LLC. |
